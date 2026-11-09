@@ -1005,3 +1005,37 @@ aside header h3 {
   background: var(--mibo-cream);
   border-top: 2px solid var(--mibo-blush);
 }
+
+/* ---------- Product photos ---------- */
+.mibo-menu-photo {
+  aspect-ratio: 4 / 3;
+  border-radius: 22px;
+  display: block;
+  height: auto;
+  object-fit: cover;
+  width: 100%;
+}
+.mibo-card-media img {
+  border-radius: 22px;
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+.mibo-video-tile {
+  overflow: hidden;
+  position: relative;
+}
+.mibo-video-tile img {
+  border-radius: 26px;
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  position: absolute;
+  width: 100%;
+}
+.mibo-video-tile .mibo-play {
+  box-shadow: 0 6px 20px rgba(74, 46, 40, 0.25);
+  position: relative;
+  z-index: 1;
+}

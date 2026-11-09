@@ -1,7 +1,7 @@
 /**
  * Mibo Café brand content.
  * Placeholder copy and products live here so they are easy to swap
- * once real product photos and details are ready.
+ * once real product details are ready. Photos live in public/images.
  */
 export type CharmKind =
   | 'octopus'
@@ -15,7 +15,9 @@ export const MIBO = {
   tiktokUrl: 'https://www.tiktok.com/@mibocafe',
   tiktokHandle: '@mibocafe',
   announcement: 'Handmade in small batches. New drops land on TikTok first.',
-  footerBlurb: 'Handmade resin charms, keychains and cake candles.',
+  tagline:
+    'Handmade resin charms, decoden keychains and cake jars, piped and poured in small batches.',
+  footerBlurb: 'Handmade resin charms, keychains and cake jars.',
 
   lineup: [
     {kind: 'octopus', color: '#F59AC0'},
@@ -29,63 +31,101 @@ export const MIBO = {
   categories: [
     {
       handle: 'charms',
-      title: 'Charms',
+      title: 'Charms and keychains',
       blurb:
-        'Decoden octopus, bear and cupcake charms topped with piped whipped cream.',
+        'Decoden octopus keychains and little bear charms topped with piped whipped cream and sparkle.',
       cta: 'Browse charms',
-      kind: 'octopus',
-      color: '#F59AC0',
-      tint: '#FDE3EE',
+      image: '/images/octopus-keychain.jpg',
+      alt: 'Blue octopus keychain topped with piped cream, navy roses and rhinestones',
     },
     {
-      handle: 'candles',
-      title: 'Candles',
+      handle: 'cake-jars',
+      title: 'Cake jars',
       blurb:
-        'Cake candles poured into ribbed pastel jars and finished with wax frosting.',
-      cta: 'Browse candles',
-      kind: 'candle',
-      color: '#9FD3E6',
-      tint: '#E4F3F9',
+        'Ribbed pastel jars with lids piped like a real cake: roses, ruffles, pearls and sprinkles.',
+      cta: 'Browse cake jars',
+      image: '/images/rose-cake-jar.jpg',
+      alt: 'Pink ribbed cake jar with piped roses and iridescent pearls on the lid',
     },
     {
       handle: 'seasonal',
       title: 'Seasonal specials',
       blurb:
-        'Holiday batches like heart ornaments and gift tags, here until they sell out.',
+        'Holiday batches in limited colors, here until they sell out.',
       cta: 'See this season',
-      kind: 'heart',
-      color: '#EC4F8F',
-      tint: '#EEF4DC',
+      image: '/images/lattice-cake-jar.jpg',
+      alt: 'Matcha green and lavender cake jars with black piped lattice lids',
     },
   ] as Array<{
     handle: string;
     title: string;
     blurb: string;
     cta: string;
-    kind: CharmKind;
-    color: string;
-    tint: string;
+    image: string;
+    alt: string;
   }>,
 
   /** Shown on the homepage until real products exist in Shopify. */
   placeholderProducts: [
-    {name: 'Octopus Decoden Charm', type: 'Charm', kind: 'octopus', color: '#F59AC0', tint: '#FDE3EE'},
-    {name: 'Pink Texture Cake Candle', type: 'Candle', kind: 'candle', color: '#F7C6D9', tint: '#FCE9F1'},
-    {name: 'Bear Cupcake Charm', type: 'Charm', kind: 'bear', color: '#9FD3E6', tint: '#E4F3F9'},
-    {name: 'Heart Ornament Gift Tag', type: 'Seasonal', kind: 'heart', color: '#EC4F8F', tint: '#FDE3EE'},
-    {name: 'Squishy Keychain', type: 'Keychain', kind: 'keychain', color: '#A3BF45', tint: '#EEF4DC'},
-    {name: 'Mini Cupcake Charm', type: 'Charm', kind: 'cupcake', color: '#E6B95C', tint: '#FBF0D9'},
+    {
+      name: 'Rose Cake Jar',
+      type: 'Cake jar',
+      image: '/images/rose-cake-jar.jpg',
+      alt: 'Pink ribbed cake jar with piped roses and pearls',
+    },
+    {
+      name: 'Octopus Decoden Keychain',
+      type: 'Keychain',
+      image: '/images/octopus-keychain.jpg',
+      alt: 'Blue octopus keychain with piped cream and a satin bow',
+    },
+    {
+      name: 'Cinnamon Roll Cake Jar',
+      type: 'Cake jar',
+      image: '/images/cinnamon-roll-cake-jar.jpg',
+      alt: 'Gold cake jar topped with an iced cinnamon roll and piped border',
+    },
+    {
+      name: 'Bear Charm',
+      type: 'Charm',
+      image: '/images/bear-charm.jpg',
+      alt: 'Small powder blue resin bear charm held in a hand',
+    },
+    {
+      name: 'Lattice Cake Jar',
+      type: 'Cake jar',
+      image: '/images/lattice-cake-jar.jpg',
+      alt: 'Matcha green cake jar with a black piped lattice lid',
+    },
+    {
+      name: 'Heart Ornament Gift Tag',
+      type: 'Seasonal',
+      kind: 'heart',
+      color: '#EC4F8F',
+      tint: '#FDE3EE',
+    },
   ] as Array<{
     name: string;
     type: string;
-    kind: CharmKind;
-    color: string;
-    tint: string;
+    image?: string;
+    alt?: string;
+    kind?: CharmKind;
+    color?: string;
+    tint?: string;
   }>,
 
   videos: [
-    {title: 'Pink Texture candle pour', tile: '#F7C6D9'},
-    {title: 'Valentine heart ornament', tile: '#9FD3E6'},
-    {title: 'Piping whipped cream charms', tile: '#A3BF45'},
+    {
+      title: 'Piping the rose cake jars',
+      image: '/images/rose-cake-jar-tall.jpg',
+    },
+    {
+      title: 'Octopus keychain up close',
+      image: '/images/octopus-keychain-tall.jpg',
+    },
+    {
+      title: 'Fresh batch of bear charms',
+      image: '/images/bear-charm-tall.jpg',
+    },
   ],
 };

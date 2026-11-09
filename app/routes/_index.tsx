@@ -8,12 +8,8 @@ import {MIBO} from '~/lib/mibo';
 
 export const meta: Route.MetaFunction = () => {
   return [
-    {title: 'Mibo Café | Handmade resin charms and cake candles'},
-    {
-      name: 'description',
-      content:
-        'Handmade resin charms, decoden keychains and cake candles, piped and poured in small batches.',
-    },
+    {title: 'Mibo Café | Handmade resin charms and cake jars'},
+    {name: 'description', content: MIBO.tagline},
   ];
 };
 
@@ -52,10 +48,7 @@ function Hero() {
       <div className="mibo-hero-copy">
         <p className="mibo-script mibo-script--pink">fresh from the counter</p>
         <h1 className="mibo-display">Tiny treats you can’t eat.</h1>
-        <p className="mibo-lede">
-          Handmade resin charms, decoden keychains and cake candles, piped and
-          poured in small batches.
-        </p>
+        <p className="mibo-lede">{MIBO.tagline}</p>
         <div className="mibo-actions">
           <Link
             to="/collections/all"
@@ -123,9 +116,14 @@ function MenuSection() {
               prefetch="intent"
               className="mibo-menu-card"
             >
-              <div className="mibo-menu-art" style={{background: category.tint}}>
-                <CharmArt kind={category.kind} color={category.color} />
-              </div>
+              <img
+                className="mibo-menu-photo"
+                src={category.image}
+                alt={category.alt}
+                width={900}
+                height={900}
+                loading="lazy"
+              />
               <h3>{category.title}</h3>
               <p>{category.blurb}</p>
               <span className="mibo-menu-cta">{category.cta}</span>
@@ -179,11 +177,21 @@ function PlaceholderGrid() {
       {MIBO.placeholderProducts.map((item) => (
         <div key={item.name} className="mibo-card mibo-card--placeholder">
           <div className="mibo-card-media" style={{background: item.tint}}>
-            <CharmArt
-              kind={item.kind}
-              color={item.color}
-              className="mibo-card-art"
-            />
+            {item.image ? (
+              <img
+                src={item.image}
+                alt={item.alt ?? item.name}
+                width={900}
+                height={900}
+                loading="lazy"
+              />
+            ) : (
+              <CharmArt
+                kind={item.kind ?? 'heart'}
+                color={item.color ?? '#EC4F8F'}
+                className="mibo-card-art"
+              />
+            )}
           </div>
           <div className="mibo-card-body">
             <span className="mibo-card-type">{item.type}</span>
@@ -225,7 +233,14 @@ function MadeSection() {
               rel="noopener noreferrer"
               className="mibo-video"
             >
-              <div className="mibo-video-tile" style={{background: video.tile}}>
+              <div className="mibo-video-tile">
+                <img
+                  src={video.image}
+                  alt=""
+                  width={540}
+                  height={960}
+                  loading="lazy"
+                />
                 <span className="mibo-play">
                   <PlayIcon />
                 </span>

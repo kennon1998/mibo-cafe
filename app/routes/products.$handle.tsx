@@ -158,8 +158,8 @@ export default function Product() {
                 <div className="mibo-accordion-body">
                   <p>
                     Keep resin pieces out of direct sunlight and away from heat
-                    so they stay glossy. Trim candle wicks before each burn and
-                    never leave a lit candle unattended.
+                    so they stay glossy. Dust gently with a soft, dry brush or
+                    cloth.
                   </p>
                 </div>
               </details>

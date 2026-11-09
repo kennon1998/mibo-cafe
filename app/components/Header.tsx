@@ -243,12 +243,12 @@ const FALLBACK_HEADER_MENU = {
       items: [],
     },
     {
-      id: 'fallback-candles',
+      id: 'fallback-cake-jars',
       resourceId: null,
       tags: [],
-      title: 'Candles',
+      title: 'Cake jars',
       type: 'HTTP',
-      url: '/collections/candles',
+      url: '/collections/cake-jars',
       items: [],
     },
     {
