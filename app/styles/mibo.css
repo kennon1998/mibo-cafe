@@ -1,0 +1,1007 @@
+/*
+* --------------------------------------------------
+* Mibo Café theme
+* Loaded after app.css so it overrides the starter styles.
+* --------------------------------------------------
+*/
+:root {
+  --mibo-cream: #fff6ee;
+  --mibo-blush: #f7c6d9;
+  --mibo-candy: #ec4f8f;
+  --mibo-raspberry: #c2185b;
+  --mibo-raspberry-dark: #8e1043;
+  --mibo-matcha: #a3bf45;
+  --mibo-powder: #9fd3e6;
+  --mibo-gold: #d4a64a;
+  --mibo-cocoa: #4a2e28;
+  --mibo-cocoa-soft: #6b4a42;
+  --mibo-muted: #7a5a50;
+  --mibo-sand: #e9d6cc;
+  --mibo-plank: #c89b6d;
+  --mibo-tint-pink: #fde3ee;
+
+  --mibo-font-display: 'Fredoka', 'Nunito', system-ui, sans-serif;
+  --mibo-font-body: 'Nunito', system-ui, sans-serif;
+  --mibo-font-script: 'Caveat', cursive;
+  --mibo-gutter: clamp(20px, 5vw, 64px);
+
+  --header-height: 84px;
+  --color-dark: var(--mibo-cocoa);
+  --color-light: var(--mibo-cream);
+}
+
+/* ---------- Base ---------- */
+body {
+  background: var(--mibo-cream);
+  color: var(--mibo-cocoa);
+  font-family: var(--mibo-font-body);
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3,
+h4 {
+  color: var(--mibo-cocoa);
+  font-family: var(--mibo-font-display);
+}
+a {
+  color: var(--mibo-raspberry);
+}
+a:hover {
+  color: var(--mibo-raspberry-dark);
+}
+img {
+  border-radius: 16px;
+}
+:focus-visible {
+  outline: 3px solid var(--mibo-raspberry);
+  outline-offset: 3px;
+}
+body > main {
+  box-sizing: border-box;
+  flex: 1 0 auto;
+  margin: 0 auto;
+  max-width: 1280px;
+  padding: 24px var(--mibo-gutter) 64px;
+  width: 100%;
+}
+body > main:has(> .mibo-fullbleed) {
+  max-width: none;
+  padding: 0;
+}
+body > main h1 {
+  font-size: clamp(32px, 4vw, 44px);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+.mibo-container {
+  box-sizing: border-box;
+  margin: 0 auto;
+  max-width: 1280px;
+  padding-left: var(--mibo-gutter);
+  padding-right: var(--mibo-gutter);
+  width: 100%;
+}
+.mibo-band {
+  padding: 0;
+}
+.mibo-band--blush {
+  background: var(--mibo-blush);
+}
+.mibo-band--cocoa {
+  background: var(--mibo-cocoa);
+  color: var(--mibo-cream);
+}
+
+/* ---------- Type ---------- */
+.mibo-script {
+  font-family: var(--mibo-font-script);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.1;
+  margin: 0;
+}
+.mibo-script--pink {
+  color: var(--mibo-raspberry);
+}
+.mibo-script--blush {
+  color: var(--mibo-blush);
+}
+.mibo-display {
+  font-family: var(--mibo-font-display);
+  font-size: clamp(44px, 6vw, 76px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+  margin: 0;
+}
+.mibo-h2 {
+  font-family: var(--mibo-font-display);
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  margin: 0;
+}
+.mibo-lede {
+  color: var(--mibo-cocoa-soft);
+  font-size: 19px;
+  line-height: 1.6;
+  margin: 0;
+  max-width: 32em;
+}
+.mibo-link {
+  color: var(--mibo-cocoa);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ---------- Buttons ---------- */
+.mibo-btn {
+  align-items: center;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  box-sizing: border-box;
+  cursor: pointer;
+  display: inline-flex;
+  font-family: var(--mibo-font-body);
+  font-size: 17px;
+  font-weight: 800;
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 28px;
+  text-decoration: none;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+.mibo-btn:hover {
+  text-decoration: none;
+}
+.mibo-btn svg {
+  height: 18px;
+  width: 18px;
+}
+.mibo-btn--primary {
+  background: var(--mibo-raspberry);
+  color: #fff;
+}
+.mibo-btn--primary:hover {
+  background: var(--mibo-raspberry-dark);
+  color: #fff;
+}
+.mibo-btn--outline {
+  background: transparent;
+  border-color: var(--mibo-cocoa);
+  color: var(--mibo-cocoa);
+}
+.mibo-btn--outline:hover {
+  background: var(--mibo-cocoa);
+  color: var(--mibo-cream);
+}
+.mibo-btn--blush {
+  background: var(--mibo-blush);
+  color: var(--mibo-cocoa);
+}
+.mibo-btn--blush:hover {
+  background: #fff;
+  color: var(--mibo-cocoa);
+}
+.mibo-btn--dark {
+  background: var(--mibo-cocoa);
+  color: var(--mibo-cream);
+}
+.mibo-btn--dark:hover {
+  background: #2e1b17;
+  color: var(--mibo-cream);
+}
+
+/* ---------- Announcement + header ---------- */
+.mibo-announcement {
+  background: var(--mibo-blush);
+  color: var(--mibo-cocoa);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  margin: 0;
+  padding: 10px 20px;
+  text-align: center;
+}
+.mibo-header {
+  backdrop-filter: blur(8px);
+  background: rgba(255, 246, 238, 0.94);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.mibo-header-inner {
+  align-items: center;
+  display: flex;
+  gap: 16px 32px;
+  min-height: var(--header-height);
+}
+.mibo-logo {
+  align-items: center;
+  color: var(--mibo-cocoa);
+  display: flex;
+  gap: 10px;
+  min-width: 0;
+  text-decoration: none;
+}
+.mibo-logo:hover {
+  color: var(--mibo-cocoa);
+  text-decoration: none;
+}
+.mibo-logo svg {
+  flex: none;
+  height: 44px;
+  width: 44px;
+}
+.mibo-logo span {
+  font-family: var(--mibo-font-display);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.header-menu-desktop {
+  display: none;
+}
+@media (min-width: 60em) {
+  .header-menu-desktop {
+    display: flex;
+    gap: 0 26px;
+    margin-left: 8px;
+  }
+}
+.header-menu-item {
+  color: var(--mibo-cocoa);
+  font-weight: 700;
+  padding: 12px 0;
+  text-decoration: none;
+}
+.header-menu-item:hover,
+.header-menu-item.is-active {
+  color: var(--mibo-raspberry);
+  text-decoration: none;
+}
+.header-menu-mobile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.header-menu-mobile .header-menu-item {
+  font-family: var(--mibo-font-display);
+  font-size: 24px;
+  font-weight: 600;
+  padding: 10px 0;
+}
+.header-ctas {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+.mibo-icon-btn {
+  align-items: center;
+  background: #fff;
+  border: 2px solid var(--mibo-blush);
+  border-radius: 999px;
+  box-sizing: border-box;
+  color: var(--mibo-cocoa);
+  cursor: pointer;
+  display: inline-flex;
+  height: 46px;
+  justify-content: center;
+  padding: 0;
+  width: 46px;
+}
+.mibo-icon-btn:hover {
+  border-color: var(--mibo-candy);
+  color: var(--mibo-cocoa);
+  text-decoration: none;
+}
+.mibo-icon-btn svg {
+  height: 20px;
+  width: 20px;
+}
+.header-menu-mobile-toggle {
+  display: inline-flex;
+}
+@media (min-width: 60em) {
+  .header-menu-mobile-toggle {
+    display: none;
+  }
+}
+.mibo-bag {
+  align-items: center;
+  background: var(--mibo-cocoa);
+  border-radius: 999px;
+  color: var(--mibo-cream);
+  display: inline-flex;
+  font-size: 15px;
+  font-weight: 800;
+  gap: 8px;
+  height: 46px;
+  padding: 0 18px;
+  text-decoration: none;
+}
+.mibo-bag:hover {
+  background: #2e1b17;
+  color: var(--mibo-cream);
+  text-decoration: none;
+}
+.mibo-bag svg {
+  height: 20px;
+  width: 20px;
+}
+@media (max-width: 40em) {
+  .mibo-header-inner {
+    gap: 12px;
+    min-height: 72px;
+  }
+  .mibo-logo svg {
+    height: 36px;
+    width: 36px;
+  }
+  .mibo-logo span {
+    font-size: 22px;
+  }
+  .header-ctas {
+    gap: 6px;
+  }
+  .mibo-icon-btn {
+    height: 42px;
+    width: 42px;
+  }
+  .mibo-account,
+  .mibo-bag-label {
+    display: none;
+  }
+  .mibo-bag {
+    height: 42px;
+    padding: 0 14px;
+  }
+}
+
+/* ---------- Waves ---------- */
+.mibo-wave {
+  display: block;
+  height: 40px;
+  width: 100%;
+}
+.mibo-wave--flip {
+  transform: scaleY(-1);
+}
+
+/* ---------- Hero ---------- */
+.mibo-hero {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  padding-bottom: 64px;
+  padding-top: 28px;
+}
+.mibo-hero-copy {
+  display: flex;
+  flex: 1 1 420px;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+.mibo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+.mibo-case {
+  background: var(--mibo-blush);
+  border-radius: 40px;
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 1 460px;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  padding: 26px 26px 30px;
+}
+.mibo-case-top {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+.mibo-chip {
+  background: var(--mibo-cream);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 6px 14px;
+  text-transform: uppercase;
+}
+.mibo-case-glass {
+  background: #fff;
+  border-radius: 28px;
+  padding: 34px 20px 18px;
+}
+.mibo-case-row {
+  align-items: flex-end;
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+.mibo-case-charm {
+  flex: 1 1 0;
+  height: auto;
+  max-width: 112px;
+  min-width: 0;
+}
+.mibo-case-plank {
+  background: var(--mibo-plank);
+  border-radius: 12px;
+  height: 22px;
+  margin: 0 -8px;
+}
+.mibo-case-note {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0;
+  text-align: center;
+}
+
+/* ---------- Sections ---------- */
+.mibo-section {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding-bottom: 80px;
+  padding-top: 48px;
+}
+.mibo-section-head {
+  align-items: flex-end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  justify-content: space-between;
+}
+.mibo-section-head > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ---------- Menu cards ---------- */
+.mibo-menu-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+.mibo-menu-card {
+  background: var(--mibo-cream);
+  border-radius: 32px;
+  box-sizing: border-box;
+  color: var(--mibo-cocoa);
+  display: flex;
+  flex: 1 1 300px;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  padding: 24px;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+.mibo-menu-card:hover {
+  color: var(--mibo-cocoa);
+  text-decoration: none;
+  transform: translateY(-4px);
+}
+.mibo-menu-art {
+  border-radius: 22px;
+  display: flex;
+  justify-content: center;
+  padding: 22px;
+}
+.mibo-menu-art svg {
+  height: 150px;
+  width: 150px;
+}
+.mibo-menu-card h3 {
+  font-size: 26px;
+  font-weight: 600;
+  margin: 0;
+}
+.mibo-menu-card p {
+  color: var(--mibo-cocoa-soft);
+  font-size: 16px;
+  line-height: 1.55;
+  margin: 0;
+}
+.mibo-menu-cta {
+  color: var(--mibo-raspberry);
+  font-weight: 800;
+}
+
+/* ---------- Product cards (home, collections, search) ---------- */
+.mibo-grid,
+.products-grid,
+.recommended-products-grid {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+}
+.mibo-card,
+.product-item {
+  background: #fff;
+  border: 2px solid var(--mibo-blush);
+  border-radius: 30px;
+  box-sizing: border-box;
+  color: var(--mibo-cocoa);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px;
+  text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+.mibo-card:hover,
+.product-item:hover {
+  border-color: var(--mibo-candy);
+  color: var(--mibo-cocoa);
+  text-decoration: none;
+  transform: translateY(-4px);
+}
+.mibo-card--placeholder:hover {
+  border-color: var(--mibo-blush);
+  transform: none;
+}
+.mibo-card-media {
+  align-items: center;
+  aspect-ratio: 1 / 1;
+  background: var(--mibo-tint-pink);
+  border-radius: 22px;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+.mibo-card-media img,
+.product-item .mibo-card-media img {
+  border-radius: 22px;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+.mibo-card-art {
+  height: auto;
+  width: 58%;
+}
+.mibo-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 6px 6px;
+}
+.mibo-card-type {
+  color: var(--mibo-muted);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.mibo-card-title {
+  font-family: var(--mibo-font-display);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.mibo-card-price {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+/* ---------- How it's made band ---------- */
+.mibo-made {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  padding-bottom: 80px;
+  padding-top: 40px;
+}
+.mibo-made-copy {
+  display: flex;
+  flex: 1 1 340px;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.mibo-made-copy .mibo-h2 {
+  color: var(--mibo-cream);
+}
+.mibo-made-copy p {
+  color: var(--mibo-sand);
+  font-size: 18px;
+  line-height: 1.6;
+  margin: 0;
+}
+.mibo-made-copy .mibo-btn {
+  align-self: flex-start;
+  margin-top: 8px;
+}
+.mibo-videos {
+  display: flex;
+  flex: 2 1 560px;
+  flex-wrap: wrap;
+  gap: 20px;
+  min-width: 0;
+}
+.mibo-video {
+  color: var(--mibo-cream);
+  display: flex;
+  flex: 1 1 170px;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  text-decoration: none;
+}
+.mibo-video:hover {
+  color: var(--mibo-cream);
+  text-decoration: none;
+}
+.mibo-video-tile {
+  align-items: center;
+  border-radius: 26px;
+  display: flex;
+  height: 300px;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+.mibo-video:hover .mibo-video-tile {
+  transform: translateY(-4px);
+}
+.mibo-play {
+  align-items: center;
+  background: var(--mibo-cream);
+  border-radius: 999px;
+  color: var(--mibo-cocoa);
+  display: inline-flex;
+  height: 64px;
+  justify-content: center;
+  width: 64px;
+}
+.mibo-play svg {
+  height: 26px;
+  width: 26px;
+}
+.mibo-video-title {
+  font-family: var(--mibo-font-display);
+  font-size: 19px;
+  font-weight: 600;
+}
+.mibo-video-meta {
+  color: var(--mibo-sand);
+  font-size: 14px;
+}
+
+/* ---------- Signup ---------- */
+.mibo-signup {
+  background: var(--mibo-matcha);
+  padding: 0;
+}
+.mibo-signup-inner {
+  align-items: flex-end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 48px;
+  justify-content: space-between;
+  padding-bottom: 64px;
+  padding-top: 64px;
+}
+.mibo-signup-copy {
+  display: flex;
+  flex: 1 1 380px;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.mibo-signup-copy p {
+  font-size: 17px;
+  line-height: 1.55;
+  margin: 0;
+}
+.mibo-signup-form {
+  display: flex;
+  flex: 1 1 420px;
+  flex-direction: column;
+  gap: 8px;
+  max-width: none;
+  min-width: 0;
+}
+.mibo-signup-form label {
+  font-size: 15px;
+  font-weight: 800;
+}
+.mibo-signup-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.mibo-signup-row input {
+  background: #fff;
+  border: 2px solid var(--mibo-cocoa);
+  border-radius: 999px;
+  box-sizing: border-box;
+  color: var(--mibo-cocoa);
+  flex: 1 1 220px;
+  font-family: inherit;
+  font-size: 16px;
+  margin: 0;
+  min-height: 54px;
+  min-width: 0;
+  padding: 0 20px;
+}
+.mibo-signup-status {
+  font-weight: 700;
+  margin: 0;
+}
+
+/* ---------- Footer ---------- */
+.mibo-footer {
+  background: var(--mibo-blush);
+  color: var(--mibo-cocoa);
+  margin-top: auto;
+}
+.mibo-footer-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px 64px;
+  justify-content: space-between;
+  padding-bottom: 24px;
+  padding-top: 56px;
+}
+.mibo-footer-brand {
+  display: flex;
+  flex: 1 1 260px;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.mibo-footer-name {
+  font-family: var(--mibo-font-display);
+  font-size: 28px;
+  font-weight: 700;
+}
+.mibo-footer-brand p {
+  font-size: 16px;
+  line-height: 1.55;
+  margin: 0;
+  max-width: 22em;
+}
+.mibo-footer-col {
+  display: flex;
+  flex-direction: column;
+  font-size: 16px;
+  gap: 4px;
+}
+.mibo-footer-label {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  padding-bottom: 6px;
+  text-transform: uppercase;
+}
+.mibo-footer-col a {
+  color: var(--mibo-cocoa);
+  padding: 6px 0;
+  text-decoration: none;
+}
+.mibo-footer-col a:hover {
+  color: var(--mibo-raspberry);
+}
+.mibo-footer-base {
+  padding-bottom: 32px;
+}
+.mibo-footer-base p {
+  border-top: 2px solid var(--mibo-candy);
+  font-size: 14px;
+  margin: 0;
+  padding-top: 20px;
+}
+
+/* ---------- Product page ---------- */
+.mibo-product {
+  padding-bottom: 72px;
+}
+.mibo-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 14px;
+  font-weight: 700;
+  gap: 8px;
+  padding: 8px 0 24px;
+}
+.mibo-breadcrumb a {
+  color: var(--mibo-cocoa-soft);
+  text-decoration: none;
+}
+.mibo-product-grid {
+  align-items: flex-start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+}
+.mibo-product-gallery {
+  flex: 1 1 520px;
+  min-width: 0;
+}
+.product-image {
+  align-items: center;
+  aspect-ratio: 1 / 1;
+  background: var(--mibo-tint-pink);
+  border-radius: 36px;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+.product-image img {
+  border-radius: 36px;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+.product-image .mibo-placeholder-art {
+  height: auto;
+  width: 55%;
+}
+.mibo-product-info {
+  display: flex;
+  flex: 1 1 400px;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+@media (min-width: 60em) {
+  .mibo-product-info {
+    position: sticky;
+    top: calc(var(--header-height) + 24px);
+  }
+}
+.mibo-product-info h1 {
+  font-size: clamp(36px, 4.4vw, 52px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+  margin: 0;
+}
+.product-price {
+  font-size: 24px;
+  font-weight: 800;
+}
+.product-options {
+  margin-bottom: 18px;
+}
+.product-options br {
+  display: none;
+}
+.product-options h5 {
+  font-family: var(--mibo-font-body);
+  font-size: 15px;
+  font-weight: 800;
+  margin: 0 0 10px;
+}
+.product-options-grid {
+  gap: 10px;
+}
+.product-options-item,
+.product-options-item:disabled {
+  background: #fff;
+  border-radius: 999px;
+  color: var(--mibo-cocoa);
+  cursor: pointer;
+  font-weight: 700;
+  min-height: 44px;
+  padding: 0 18px;
+}
+.product-option-label-swatch {
+  border-radius: 999px;
+  height: 28px;
+  margin: 0;
+  width: 28px;
+}
+.product-form button[type='submit'] {
+  background: var(--mibo-raspberry);
+  border: none;
+  border-radius: 999px;
+  color: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 800;
+  min-height: 56px;
+  width: 100%;
+}
+.product-form button[type='submit']:hover {
+  background: var(--mibo-raspberry-dark);
+}
+.product-form button[type='submit']:disabled {
+  background: var(--mibo-sand);
+  color: var(--mibo-cocoa-soft);
+  cursor: not-allowed;
+}
+.mibo-note {
+  align-items: flex-start;
+  background: #fff;
+  border-radius: 20px;
+  display: flex;
+  font-size: 15px;
+  gap: 12px;
+  line-height: 1.5;
+  padding: 16px 18px;
+}
+.mibo-note svg {
+  color: var(--mibo-gold);
+  flex: none;
+  height: 22px;
+  margin-top: 1px;
+  width: 22px;
+}
+.mibo-accordion {
+  border-top: 2px solid var(--mibo-blush);
+}
+.mibo-accordion details {
+  border-bottom: 2px solid var(--mibo-blush);
+}
+.mibo-accordion summary {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  font-family: var(--mibo-font-display);
+  font-size: 20px;
+  font-weight: 600;
+  justify-content: space-between;
+  list-style: none;
+  min-height: 60px;
+  padding: 0 4px;
+}
+.mibo-accordion summary::-webkit-details-marker {
+  display: none;
+}
+.mibo-accordion summary::after {
+  content: '+';
+  font-family: var(--mibo-font-body);
+  font-size: 24px;
+  font-weight: 800;
+}
+.mibo-accordion details[open] summary::after {
+  content: '\2212';
+}
+.mibo-accordion-body {
+  color: var(--mibo-cocoa-soft);
+  font-size: 16px;
+  line-height: 1.6;
+  padding: 0 4px 18px;
+}
+.mibo-accordion-body p {
+  margin: 0 0 8px;
+}
+
+/* ---------- Cart and search drawers ---------- */
+aside {
+  background: var(--mibo-cream);
+}
+aside header {
+  border-bottom: 2px solid var(--mibo-blush);
+}
+aside header h3 {
+  font-family: var(--mibo-font-display);
+  font-size: 24px;
+}
+.cart-summary-aside {
+  background: var(--mibo-cream);
+  border-top: 2px solid var(--mibo-blush);
+}

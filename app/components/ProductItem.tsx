@@ -6,6 +6,7 @@ import type {
   RecommendedProductFragment,
 } from 'storefrontapi.generated';
 import {useVariantUrl} from '~/lib/variants';
+import {CharmArt} from '~/components/MiboArt';
 
 export function ProductItem({
   product,
@@ -26,19 +27,25 @@ export function ProductItem({
       prefetch="intent"
       to={variantUrl}
     >
-      {image && (
-        <Image
-          alt={image.altText || product.title}
-          aspectRatio="1/1"
-          data={image}
-          loading={loading}
-          sizes="(min-width: 45em) 400px, 100vw"
-        />
-      )}
-      <h4>{product.title}</h4>
-      <small>
-        <Money data={product.priceRange.minVariantPrice} />
-      </small>
+      <div className="mibo-card-media">
+        {image ? (
+          <Image
+            alt={image.altText || product.title}
+            aspectRatio="1/1"
+            data={image}
+            loading={loading}
+            sizes="(min-width: 45em) 400px, 100vw"
+          />
+        ) : (
+          <CharmArt kind="cupcake" color="#F7C6D9" className="mibo-card-art" />
+        )}
+      </div>
+      <div className="mibo-card-body">
+        <span className="mibo-card-title">{product.title}</span>
+        <span className="mibo-card-price">
+          <Money data={product.priceRange.minVariantPrice} />
+        </span>
+      </div>
     </Link>
   );
 }

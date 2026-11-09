@@ -1,4 +1,4 @@
-import {redirect, useLoaderData} from 'react-router';
+import {Link, redirect, useLoaderData} from 'react-router';
 import type {Route} from './+types/products.$handle';
 import {
   getSelectedProductOptions,
@@ -12,10 +12,11 @@ import {ProductPrice} from '~/components/ProductPrice';
 import {ProductImage} from '~/components/ProductImage';
 import {ProductForm} from '~/components/ProductForm';
 import {redirectIfHandleIsLocalized} from '~/lib/redirect';
+import {SparkleIcon} from '~/components/MiboArt';
 
 export const meta: Route.MetaFunction = ({data}) => {
   return [
-    {title: `Hydrogen | ${data?.product.title ?? ''}`},
+    {title: `Mibo Café | ${data?.product.title ?? ''}`},
     {
       rel: 'canonical',
       href: `/products/${data?.product.handle}`,
@@ -98,27 +99,73 @@ export default function Product() {
   const {title, descriptionHtml} = product;
 
   return (
-    <div className="product">
-      <ProductImage image={selectedVariant?.image} />
-      <div className="product-main">
-        <h1>{title}</h1>
-        <ProductPrice
-          price={selectedVariant?.price}
-          compareAtPrice={selectedVariant?.compareAtPrice}
-        />
-        <br />
-        <ProductForm
-          productOptions={productOptions}
-          selectedVariant={selectedVariant}
-        />
-        <br />
-        <br />
-        <p>
-          <strong>Description</strong>
-        </p>
-        <br />
-        <div dangerouslySetInnerHTML={{__html: descriptionHtml}} />
-        <br />
+    <div className="mibo-product mibo-fullbleed">
+      <div className="mibo-container">
+        <nav className="mibo-breadcrumb" aria-label="Breadcrumb">
+          <Link to="/" prefetch="intent">
+            Home
+          </Link>
+          <span aria-hidden="true">/</span>
+          <Link to="/collections/all" prefetch="intent">
+            Shop
+          </Link>
+          <span aria-hidden="true">/</span>
+          <span>{title}</span>
+        </nav>
+        <div className="mibo-product-grid">
+          <div className="mibo-product-gallery">
+            <ProductImage image={selectedVariant?.image} />
+          </div>
+          <div className="mibo-product-info">
+            <p className="mibo-script mibo-script--pink">
+              fresh from the counter
+            </p>
+            <h1>{title}</h1>
+            <ProductPrice
+              price={selectedVariant?.price}
+              compareAtPrice={selectedVariant?.compareAtPrice}
+            />
+            <ProductForm
+              productOptions={productOptions}
+              selectedVariant={selectedVariant}
+            />
+            <div className="mibo-note">
+              <SparkleIcon />
+              <span>
+                Handmade, so the swirls, frosting and sparkle vary a little
+                from piece to piece.
+              </span>
+            </div>
+            <div className="mibo-accordion">
+              <details open>
+                <summary>Details</summary>
+                <div
+                  className="mibo-accordion-body"
+                  dangerouslySetInnerHTML={{__html: descriptionHtml}}
+                />
+              </details>
+              <details>
+                <summary>Shipping</summary>
+                <div className="mibo-accordion-body">
+                  <p>
+                    [SHIPPING DETAILS: processing time, carrier and delivery
+                    estimate]
+                  </p>
+                </div>
+              </details>
+              <details>
+                <summary>Care</summary>
+                <div className="mibo-accordion-body">
+                  <p>
+                    Keep resin pieces out of direct sunlight and away from heat
+                    so they stay glossy. Trim candle wicks before each burn and
+                    never leave a lit candle unattended.
+                  </p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
       </div>
       <Analytics.ProductView
         data={{

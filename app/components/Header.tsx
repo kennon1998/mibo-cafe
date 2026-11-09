@@ -7,6 +7,13 @@ import {
 } from '@shopify/hydrogen';
 import type {HeaderQuery, CartApiQueryFragment} from 'storefrontapi.generated';
 import {useAside} from '~/components/Aside';
+import {
+  BagIcon,
+  LogoMark,
+  MenuIcon,
+  SearchIcon,
+  UserIcon,
+} from '~/components/MiboArt';
 
 interface HeaderProps {
   header: HeaderQuery;
@@ -25,19 +32,26 @@ export function Header({
 }: HeaderProps) {
   const {shop, menu} = header;
   return (
-    <header className="header">
-      <NavLink prefetch="intent" to="/" style={activeLinkStyle} end>
-        <strong>{shop.name}</strong>
-      </NavLink>
-      <HeaderMenu
-        menu={menu}
-        viewport="desktop"
-        primaryDomainUrl={header.shop.primaryDomain.url}
-        publicStoreDomain={publicStoreDomain}
-      />
-      <HeaderCtas isLoggedIn={isLoggedIn} cart={cart} />
+    <header className="mibo-header">
+      <div className="mibo-container mibo-header-inner">
+        <NavLink prefetch="intent" to="/" className="mibo-logo" end>
+          <LogoMark />
+          <span>{shop.name}</span>
+        </NavLink>
+        <HeaderMenu
+          menu={menu}
+          viewport="desktop"
+          primaryDomainUrl={header.shop.primaryDomain.url}
+          publicStoreDomain={publicStoreDomain}
+        />
+        <HeaderCtas isLoggedIn={isLoggedIn} cart={cart} />
+      </div>
     </header>
   );
+}
+
+function menuItemClass({isActive}: {isActive: boolean}) {
+  return isActive ? 'header-menu-item is-active' : 'header-menu-item';
 }
 
 export function HeaderMenu({
@@ -55,13 +69,13 @@ export function HeaderMenu({
   const {close} = useAside();
 
   return (
-    <nav className={className} role="navigation">
+    <nav className={className} aria-label="Main">
       {viewport === 'mobile' && (
         <NavLink
           end
           onClick={close}
           prefetch="intent"
-          style={activeLinkStyle}
+          className={menuItemClass}
           to="/"
         >
           Home
@@ -79,18 +93,27 @@ export function HeaderMenu({
             : item.url;
         return (
           <NavLink
-            className="header-menu-item"
+            className={menuItemClass}
             end
             key={item.id}
             onClick={close}
             prefetch="intent"
-            style={activeLinkStyle}
             to={url}
           >
             {item.title}
           </NavLink>
         );
       })}
+      {viewport === 'mobile' && (
+        <NavLink
+          onClick={close}
+          prefetch="intent"
+          className={menuItemClass}
+          to="/account"
+        >
+          Account
+        </NavLink>
+      )}
     </nav>
   );
 }
@@ -100,18 +123,30 @@ function HeaderCtas({
   cart,
 }: Pick<HeaderProps, 'isLoggedIn' | 'cart'>) {
   return (
-    <nav className="header-ctas" role="navigation">
+    <div className="header-ctas">
       <HeaderMenuMobileToggle />
-      <NavLink prefetch="intent" to="/account" style={activeLinkStyle}>
-        <Suspense fallback="Sign in">
-          <Await resolve={isLoggedIn} errorElement="Sign in">
-            {(isLoggedIn) => (isLoggedIn ? 'Account' : 'Sign in')}
+      <SearchToggle />
+      <NavLink
+        prefetch="intent"
+        to="/account"
+        className="mibo-icon-btn mibo-account"
+      >
+        <UserIcon />
+        <Suspense fallback={<span className="sr-only">Sign in</span>}>
+          <Await
+            resolve={isLoggedIn}
+            errorElement={<span className="sr-only">Sign in</span>}
+          >
+            {(isLoggedIn) => (
+              <span className="sr-only">
+                {isLoggedIn ? 'Account' : 'Sign in'}
+              </span>
+            )}
           </Await>
         </Suspense>
       </NavLink>
-      <SearchToggle />
       <CartToggle cart={cart} />
-    </nav>
+    </div>
   );
 }
 
@@ -119,10 +154,12 @@ function HeaderMenuMobileToggle() {
   const {open} = useAside();
   return (
     <button
-      className="header-menu-mobile-toggle reset"
+      type="button"
+      className="mibo-icon-btn header-menu-mobile-toggle"
+      aria-label="Open menu"
       onClick={() => open('mobile')}
     >
-      <h3>☰</h3>
+      <MenuIcon />
     </button>
   );
 }
@@ -130,8 +167,13 @@ function HeaderMenuMobileToggle() {
 function SearchToggle() {
   const {open} = useAside();
   return (
-    <button className="reset" onClick={() => open('search')}>
-      Search
+    <button
+      type="button"
+      className="mibo-icon-btn"
+      aria-label="Search"
+      onClick={() => open('search')}
+    >
+      <SearchIcon />
     </button>
   );
 }
@@ -143,6 +185,8 @@ function CartBadge({count}: {count: number}) {
   return (
     <a
       href="/cart"
+      className="mibo-bag"
+      aria-label={`Bag, ${count} ${count === 1 ? 'item' : 'items'}`}
       onClick={(e) => {
         e.preventDefault();
         open('cart');
@@ -154,7 +198,9 @@ function CartBadge({count}: {count: number}) {
         } as CartViewPayload);
       }}
     >
-      Cart <span aria-label={`(items: ${count})`}>{count}</span>
+      <BagIcon />
+      <span className="mibo-bag-label">Bag</span>
+      <span>{count}</span>
     </a>
   );
 }
@@ -176,56 +222,43 @@ function CartBanner() {
 }
 
 const FALLBACK_HEADER_MENU = {
-  id: 'gid://shopify/Menu/199655587896',
+  id: 'gid://shopify/Menu/fallback',
   items: [
     {
-      id: 'gid://shopify/MenuItem/461609500728',
+      id: 'fallback-shop-all',
       resourceId: null,
       tags: [],
-      title: 'Collections',
+      title: 'Shop all',
       type: 'HTTP',
-      url: '/collections',
+      url: '/collections/all',
       items: [],
     },
     {
-      id: 'gid://shopify/MenuItem/461609533496',
+      id: 'fallback-charms',
       resourceId: null,
       tags: [],
-      title: 'Blog',
+      title: 'Charms',
       type: 'HTTP',
-      url: '/blogs/journal',
+      url: '/collections/charms',
       items: [],
     },
     {
-      id: 'gid://shopify/MenuItem/461609566264',
+      id: 'fallback-candles',
       resourceId: null,
       tags: [],
-      title: 'Policies',
+      title: 'Candles',
       type: 'HTTP',
-      url: '/policies',
+      url: '/collections/candles',
       items: [],
     },
     {
-      id: 'gid://shopify/MenuItem/461609599032',
-      resourceId: 'gid://shopify/Page/92591030328',
+      id: 'fallback-seasonal',
+      resourceId: null,
       tags: [],
-      title: 'About',
-      type: 'PAGE',
-      url: '/pages/about',
+      title: 'Seasonal',
+      type: 'HTTP',
+      url: '/collections/seasonal',
       items: [],
     },
   ],
 };
-
-function activeLinkStyle({
-  isActive,
-  isPending,
-}: {
-  isActive: boolean;
-  isPending: boolean;
-}) {
-  return {
-    fontWeight: isActive ? 'bold' : undefined,
-    color: isPending ? 'grey' : 'black',
-  };
-}

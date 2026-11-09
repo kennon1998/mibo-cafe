@@ -1,6 +1,7 @@
 import {Suspense} from 'react';
-import {Await, NavLink} from 'react-router';
+import {Await, Link} from 'react-router';
 import type {FooterQuery, HeaderQuery} from 'storefrontapi.generated';
+import {MIBO} from '~/lib/mibo';
 
 interface FooterProps {
   footer: Promise<FooterQuery | null>;
@@ -8,48 +9,88 @@ interface FooterProps {
   publicStoreDomain: string;
 }
 
+type MenuItem = {id: string; title: string; url?: string | null};
+
 export function Footer({
   footer: footerPromise,
   header,
   publicStoreDomain,
 }: FooterProps) {
+  const primaryDomainUrl = header.shop.primaryDomain?.url ?? '';
+  const year = new Date().getFullYear();
+
   return (
-    <Suspense>
-      <Await resolve={footerPromise}>
-        {(footer) => (
-          <footer className="footer">
-            {footer?.menu && header.shop.primaryDomain?.url && (
-              <FooterMenu
-                menu={footer.menu}
-                primaryDomainUrl={header.shop.primaryDomain.url}
+    <footer className="mibo-footer">
+      <div className="mibo-container mibo-footer-grid">
+        <div className="mibo-footer-brand">
+          <span className="mibo-footer-name">{header.shop.name}</span>
+          <p>{MIBO.footerBlurb}</p>
+        </div>
+        <FooterColumn
+          label="Shop"
+          items={header.menu?.items ?? []}
+          primaryDomainUrl={primaryDomainUrl}
+          publicStoreDomain={publicStoreDomain}
+        />
+        <Suspense
+          fallback={
+            <FooterColumn
+              label="Help"
+              items={FALLBACK_FOOTER_MENU}
+              primaryDomainUrl={primaryDomainUrl}
+              publicStoreDomain={publicStoreDomain}
+            />
+          }
+        >
+          <Await resolve={footerPromise}>
+            {(footer) => (
+              <FooterColumn
+                label="Help"
+                items={footer?.menu?.items ?? FALLBACK_FOOTER_MENU}
+                primaryDomainUrl={primaryDomainUrl}
                 publicStoreDomain={publicStoreDomain}
               />
             )}
-          </footer>
-        )}
-      </Await>
-    </Suspense>
+          </Await>
+        </Suspense>
+        <nav className="mibo-footer-col" aria-label="Follow">
+          <span className="mibo-footer-label">Follow</span>
+          <a href={MIBO.tiktokUrl} target="_blank" rel="noopener noreferrer">
+            TikTok {MIBO.tiktokHandle}
+          </a>
+        </nav>
+      </div>
+      <div className="mibo-container mibo-footer-base">
+        <p>
+          © {year} {header.shop.name}
+        </p>
+      </div>
+    </footer>
   );
 }
 
-function FooterMenu({
-  menu,
+function FooterColumn({
+  label,
+  items,
   primaryDomainUrl,
   publicStoreDomain,
 }: {
-  menu: FooterQuery['menu'];
-  primaryDomainUrl: FooterProps['header']['shop']['primaryDomain']['url'];
+  label: string;
+  items: MenuItem[];
+  primaryDomainUrl: string;
   publicStoreDomain: string;
 }) {
+  if (!items.length) return null;
   return (
-    <nav className="footer-menu" role="navigation">
-      {(menu || FALLBACK_FOOTER_MENU).items.map((item) => {
+    <nav className="mibo-footer-col" aria-label={label}>
+      <span className="mibo-footer-label">{label}</span>
+      {items.map((item) => {
         if (!item.url) return null;
         // if the url is internal, we strip the domain
         const url =
           item.url.includes('myshopify.com') ||
           item.url.includes(publicStoreDomain) ||
-          item.url.includes(primaryDomainUrl)
+          (primaryDomainUrl && item.url.includes(primaryDomainUrl))
             ? new URL(item.url).pathname
             : item.url;
         const isExternal = !url.startsWith('/');
@@ -58,72 +99,18 @@ function FooterMenu({
             {item.title}
           </a>
         ) : (
-          <NavLink
-            end
-            key={item.id}
-            prefetch="intent"
-            style={activeLinkStyle}
-            to={url}
-          >
+          <Link key={item.id} prefetch="intent" to={url}>
             {item.title}
-          </NavLink>
+          </Link>
         );
       })}
     </nav>
   );
 }
 
-const FALLBACK_FOOTER_MENU = {
-  id: 'gid://shopify/Menu/199655620664',
-  items: [
-    {
-      id: 'gid://shopify/MenuItem/461633060920',
-      resourceId: 'gid://shopify/ShopPolicy/23358046264',
-      tags: [],
-      title: 'Privacy Policy',
-      type: 'SHOP_POLICY',
-      url: '/policies/privacy-policy',
-      items: [],
-    },
-    {
-      id: 'gid://shopify/MenuItem/461633093688',
-      resourceId: 'gid://shopify/ShopPolicy/23358013496',
-      tags: [],
-      title: 'Refund Policy',
-      type: 'SHOP_POLICY',
-      url: '/policies/refund-policy',
-      items: [],
-    },
-    {
-      id: 'gid://shopify/MenuItem/461633126456',
-      resourceId: 'gid://shopify/ShopPolicy/23358111800',
-      tags: [],
-      title: 'Shipping Policy',
-      type: 'SHOP_POLICY',
-      url: '/policies/shipping-policy',
-      items: [],
-    },
-    {
-      id: 'gid://shopify/MenuItem/461633159224',
-      resourceId: 'gid://shopify/ShopPolicy/23358079032',
-      tags: [],
-      title: 'Terms of Service',
-      type: 'SHOP_POLICY',
-      url: '/policies/terms-of-service',
-      items: [],
-    },
-  ],
-};
-
-function activeLinkStyle({
-  isActive,
-  isPending,
-}: {
-  isActive: boolean;
-  isPending: boolean;
-}) {
-  return {
-    fontWeight: isActive ? 'bold' : undefined,
-    color: isPending ? 'grey' : 'white',
-  };
-}
+const FALLBACK_FOOTER_MENU: MenuItem[] = [
+  {id: 'privacy', title: 'Privacy policy', url: '/policies/privacy-policy'},
+  {id: 'refund', title: 'Refund policy', url: '/policies/refund-policy'},
+  {id: 'shipping', title: 'Shipping policy', url: '/policies/shipping-policy'},
+  {id: 'terms', title: 'Terms of service', url: '/policies/terms-of-service'},
+];

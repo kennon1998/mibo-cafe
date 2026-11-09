@@ -1,50 +1,24 @@
 import {Await, useLoaderData, Link} from 'react-router';
 import type {Route} from './+types/_index';
-import {Suspense} from 'react';
-import {Image} from '@shopify/hydrogen';
-import type {
-  FeaturedCollectionFragment,
-  RecommendedProductsQuery,
-} from 'storefrontapi.generated';
+import {Suspense, useState} from 'react';
+import type {RecommendedProductsQuery} from 'storefrontapi.generated';
 import {ProductItem} from '~/components/ProductItem';
-import {MockShopNotice} from '~/components/MockShopNotice';
+import {CharmArt, PlayIcon, Wave} from '~/components/MiboArt';
+import {MIBO} from '~/lib/mibo';
 
 export const meta: Route.MetaFunction = () => {
-  return [{title: 'Hydrogen | Home'}];
+  return [
+    {title: 'Mibo Café | Handmade resin charms and cake candles'},
+    {
+      name: 'description',
+      content:
+        'Handmade resin charms, decoden keychains and cake candles, piped and poured in small batches.',
+    },
+  ];
 };
 
-export async function loader(args: Route.LoaderArgs) {
-  // Start fetching non-critical data without blocking time to first byte
-  const deferredData = loadDeferredData(args);
-
-  // Await the critical data required to render initial state of the page
-  const criticalData = await loadCriticalData(args);
-
-  return {...deferredData, ...criticalData};
-}
-
-/**
- * Load data necessary for rendering content above the fold. This is the critical data
- * needed to render the page. If it's unavailable, the whole page should 400 or 500 error.
- */
-async function loadCriticalData({context}: Route.LoaderArgs) {
-  const [{collections}] = await Promise.all([
-    context.storefront.query(FEATURED_COLLECTION_QUERY),
-    // Add other queries here, so that they are loaded in parallel
-  ]);
-
-  return {
-    isShopLinked: Boolean(context.env.PUBLIC_STORE_DOMAIN),
-    featuredCollection: collections.nodes[0],
-  };
-}
-
-/**
- * Load data for rendering content below the fold. This data is deferred and will be
- * fetched after the initial page load. If it's unavailable, the page should still 200.
- * Make sure to not throw any errors here, as it will cause the page to 500.
- */
-function loadDeferredData({context}: Route.LoaderArgs) {
+export async function loader({context}: Route.LoaderArgs) {
+  // Deferred so the hero renders right away while products stream in
   const recommendedProducts = context.storefront
     .query(RECOMMENDED_PRODUCTS_QUERY)
     .catch((error: Error) => {
@@ -53,99 +27,263 @@ function loadDeferredData({context}: Route.LoaderArgs) {
       return null;
     });
 
-  return {
-    recommendedProducts,
-  };
+  return {recommendedProducts};
 }
 
 export default function Homepage() {
-  const data = useLoaderData<typeof loader>();
+  const {recommendedProducts} = useLoaderData<typeof loader>();
   return (
-    <div className="home">
-      {data.isShopLinked ? null : <MockShopNotice />}
-      <FeaturedCollection collection={data.featuredCollection} />
-      <RecommendedProducts products={data.recommendedProducts} />
+    <div className="mibo-home mibo-fullbleed">
+      <Hero />
+      <Wave color="var(--mibo-blush)" />
+      <MenuSection />
+      <Wave color="var(--mibo-blush)" flip />
+      <CounterSection products={recommendedProducts} />
+      <Wave color="var(--mibo-cocoa)" />
+      <MadeSection />
+      <SignupSection />
     </div>
   );
 }
 
-function FeaturedCollection({
-  collection,
-}: {
-  collection: FeaturedCollectionFragment;
-}) {
-  if (!collection) return null;
-  const image = collection?.image;
+function Hero() {
   return (
-    <Link
-      className="featured-collection"
-      to={`/collections/${collection.handle}`}
-    >
-      {image && (
-        <div className="featured-collection-image">
-          <Image
-            data={image}
-            sizes="100vw"
-            alt={image.altText || collection.title}
-          />
+    <section className="mibo-container mibo-hero">
+      <div className="mibo-hero-copy">
+        <p className="mibo-script mibo-script--pink">fresh from the counter</p>
+        <h1 className="mibo-display">Tiny treats you can’t eat.</h1>
+        <p className="mibo-lede">
+          Handmade resin charms, decoden keychains and cake candles, piped and
+          poured in small batches.
+        </p>
+        <div className="mibo-actions">
+          <Link
+            to="/collections/all"
+            prefetch="intent"
+            className="mibo-btn mibo-btn--primary"
+          >
+            Shop the Counter
+          </Link>
+          <a
+            href={MIBO.tiktokUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mibo-btn mibo-btn--outline"
+          >
+            <PlayIcon />
+            Watch on TikTok
+          </a>
         </div>
-      )}
-      <h1>{collection.title}</h1>
-    </Link>
+      </div>
+      <div className="mibo-case">
+        <div className="mibo-case-top">
+          <span className="mibo-script">today’s case</span>
+          <span className="mibo-chip">Small batch</span>
+        </div>
+        <div className="mibo-case-glass">
+          <div className="mibo-case-row">
+            {MIBO.lineup.map((charm, index) => (
+              <CharmArt
+                // eslint-disable-next-line react/no-array-index-key
+                key={index}
+                kind={charm.kind}
+                color={charm.color}
+                className="mibo-case-charm"
+              />
+            ))}
+          </div>
+          <div className="mibo-case-plank" />
+        </div>
+        <p className="mibo-case-note">
+          Every piece is piped by hand, so no two are exactly alike.
+        </p>
+      </div>
+    </section>
   );
 }
 
-function RecommendedProducts({
+function MenuSection() {
+  return (
+    <section className="mibo-band mibo-band--blush" id="menu">
+      <div className="mibo-container mibo-section">
+        <div className="mibo-section-head">
+          <div>
+            <p className="mibo-script">what’s on the menu</p>
+            <h2 className="mibo-h2">Pick your treat</h2>
+          </div>
+          <Link to="/collections/all" prefetch="intent" className="mibo-link">
+            See everything
+          </Link>
+        </div>
+        <div className="mibo-menu-grid">
+          {MIBO.categories.map((category) => (
+            <Link
+              key={category.handle}
+              to={`/collections/${category.handle}`}
+              prefetch="intent"
+              className="mibo-menu-card"
+            >
+              <div className="mibo-menu-art" style={{background: category.tint}}>
+                <CharmArt kind={category.kind} color={category.color} />
+              </div>
+              <h3>{category.title}</h3>
+              <p>{category.blurb}</p>
+              <span className="mibo-menu-cta">{category.cta}</span>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function CounterSection({
   products,
 }: {
   products: Promise<RecommendedProductsQuery | null>;
 }) {
   return (
-    <section
-      className="recommended-products"
-      aria-labelledby="recommended-products"
-    >
-      <h2 id="recommended-products">Recommended Products</h2>
-      <Suspense fallback={<div>Loading...</div>}>
-        <Await resolve={products}>
-          {(response) => (
-            <div className="recommended-products-grid">
-              {response
-                ? response.products.nodes.map((product) => (
-                    <ProductItem key={product.id} product={product} />
-                  ))
-                : null}
-            </div>
-          )}
+    <section className="mibo-container mibo-section" id="counter">
+      <div className="mibo-section-head">
+        <div>
+          <p className="mibo-script mibo-script--pink">out of the mold</p>
+          <h2 className="mibo-h2">On the counter</h2>
+        </div>
+        <Link to="/collections/all" prefetch="intent" className="mibo-link">
+          Shop all
+        </Link>
+      </div>
+      <Suspense fallback={<PlaceholderGrid />}>
+        <Await resolve={products} errorElement={<PlaceholderGrid />}>
+          {(response) => {
+            const nodes = response?.products.nodes ?? [];
+            if (!nodes.length) return <PlaceholderGrid />;
+            return (
+              <div className="mibo-grid">
+                {nodes.map((product) => (
+                  <ProductItem key={product.id} product={product} />
+                ))}
+              </div>
+            );
+          }}
         </Await>
       </Suspense>
-      <br />
     </section>
   );
 }
 
-const FEATURED_COLLECTION_QUERY = `#graphql
-  fragment FeaturedCollection on Collection {
-    id
-    title
-    image {
-      id
-      url
-      altText
-      width
-      height
-    }
-    handle
-  }
-  query FeaturedCollection($country: CountryCode, $language: LanguageCode)
-    @inContext(country: $country, language: $language) {
-    collections(first: 1, sortKey: UPDATED_AT, reverse: true) {
-      nodes {
-        ...FeaturedCollection
-      }
-    }
-  }
-` as const;
+/** Shown until Mibo Café has real products in Shopify. */
+function PlaceholderGrid() {
+  return (
+    <div className="mibo-grid">
+      {MIBO.placeholderProducts.map((item) => (
+        <div key={item.name} className="mibo-card mibo-card--placeholder">
+          <div className="mibo-card-media" style={{background: item.tint}}>
+            <CharmArt
+              kind={item.kind}
+              color={item.color}
+              className="mibo-card-art"
+            />
+          </div>
+          <div className="mibo-card-body">
+            <span className="mibo-card-type">{item.type}</span>
+            <span className="mibo-card-title">{item.name}</span>
+            <span className="mibo-card-price">Coming soon</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function MadeSection() {
+  return (
+    <section className="mibo-band mibo-band--cocoa" id="made">
+      <div className="mibo-container mibo-made">
+        <div className="mibo-made-copy">
+          <p className="mibo-script mibo-script--blush">pour, pipe, sparkle</p>
+          <h2 className="mibo-h2">Watch it get made</h2>
+          <p>
+            Every piece starts as a pour, a pipe or a sprinkle. New batches show
+            up on TikTok before they hit the shop.
+          </p>
+          <a
+            href={MIBO.tiktokUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mibo-btn mibo-btn--blush"
+          >
+            Follow {MIBO.tiktokHandle}
+          </a>
+        </div>
+        <div className="mibo-videos">
+          {MIBO.videos.map((video) => (
+            <a
+              key={video.title}
+              href={MIBO.tiktokUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mibo-video"
+            >
+              <div className="mibo-video-tile" style={{background: video.tile}}>
+                <span className="mibo-play">
+                  <PlayIcon />
+                </span>
+              </div>
+              <span className="mibo-video-title">{video.title}</span>
+              <span className="mibo-video-meta">Watch on TikTok</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function SignupSection() {
+  const [submitted, setSubmitted] = useState(false);
+  return (
+    <section className="mibo-signup">
+      <div className="mibo-container mibo-signup-inner">
+        <div className="mibo-signup-copy">
+          <h2 className="mibo-h2">Get first dibs on new drops</h2>
+          <p>
+            One email when a fresh batch hits the counter. No spam, just
+            sprinkles.
+          </p>
+        </div>
+        {/* Placeholder: connects to Shopify customer marketing before launch */}
+        <form
+          className="mibo-signup-form"
+          onSubmit={(event) => {
+            event.preventDefault();
+            setSubmitted(true);
+          }}
+        >
+          <label htmlFor="signup-email">Email address</label>
+          <div className="mibo-signup-row">
+            <input
+              id="signup-email"
+              type="email"
+              name="email"
+              placeholder="you@example.com"
+              autoComplete="email"
+              required
+            />
+            <button type="submit" className="mibo-btn mibo-btn--dark">
+              Count me in
+            </button>
+          </div>
+          {submitted ? (
+            <p role="status" className="mibo-signup-status">
+              Signups open at launch. Follow {MIBO.tiktokHandle} for now!
+            </p>
+          ) : null}
+        </form>
+      </div>
+    </section>
+  );
+}
 
 const RECOMMENDED_PRODUCTS_QUERY = `#graphql
   fragment RecommendedProduct on Product {
@@ -168,7 +306,7 @@ const RECOMMENDED_PRODUCTS_QUERY = `#graphql
   }
   query RecommendedProducts ($country: CountryCode, $language: LanguageCode)
     @inContext(country: $country, language: $language) {
-    products(first: 4, sortKey: UPDATED_AT, reverse: true) {
+    products(first: 6, sortKey: UPDATED_AT, reverse: true) {
       nodes {
         ...RecommendedProduct
       }

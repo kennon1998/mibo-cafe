@@ -1,5 +1,6 @@
 import type {ProductVariantFragment} from 'storefrontapi.generated';
 import {Image} from '@shopify/hydrogen';
+import {CharmArt} from '~/components/MiboArt';
 
 export function ProductImage({
   image,
@@ -7,7 +8,15 @@ export function ProductImage({
   image: ProductVariantFragment['image'];
 }) {
   if (!image) {
-    return <div className="product-image" />;
+    return (
+      <div className="product-image">
+        <CharmArt
+          kind="candle"
+          color="#F7C6D9"
+          className="mibo-placeholder-art"
+        />
+      </div>
+    );
   }
   return (
     <div className="product-image">
